@@ -109,10 +109,13 @@ export function parsePublishArgs(subArgv) {
     } else if (a === "--no-download") {
       out.noDownload = true;
     } else if (a === "--collection") {
-      if (i + 1 >= args.length || !String(args[i + 1] || "").trim()) {
+      // 缺少名称时不能把 --draft 等后续开关吞作合集名。
+      const name = String(args[i + 1] || "").trim();
+      if (!name || name.startsWith("--")) {
         return { ok: false, error: "--collection 必须提供非空合集名称" };
       }
-      out.collection = String(args[++i]).trim();
+      out.collection = name;
+      i++;
     } else if (a.startsWith("--collection=")) {
       const val = a.slice("--collection=".length).trim();
       if (!val) {
@@ -887,7 +890,7 @@ export function publishHelpText() {
                             里开启了「默认发布到草稿」，即使不加该参数也会自动走草稿。
       --no-download     快手专用：取消勾选「允许下载此作品」并校验终态（其它平台忽略；
                             取消未确认会中止发布，宁可不发不可漏禁下载红线）
-      --collection <name>  抖音/小红书专用：将视频添加到指定已有合集（按完整名称精确匹配并回读校验，
+      --collection <name>  抖音/小红书/B站专用：将视频添加到指定已有合集（按完整名称精确匹配并回读校验，
                            其它平台忽略；无合集/未找到/同名歧义/回读不一致时中止发布）
       --sph-product-id <id>   视频号商品上架（快捷参数，等价于 product + 商品编号）
       --sph-drama-id <name>   视频号挂载小程序短剧。值为短剧「名称」而非编号（发布页按名称搜索），

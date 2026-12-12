@@ -1,4 +1,5 @@
 import fs from "fs";
+import { selectBlblCollection } from "./blblCollection.js";
 import path from "path";
 import { normalizeCoverForUpload } from "../coverCompat.js";
 import {
@@ -856,6 +857,7 @@ export default async function (page, data, window, event) {
     await page.waitForSelector(".submit-draft", {
       timeout: WAIT_SELECTOR_APPEAR_MS,
     });
+    await selectBlblCollection(page, data);
     const urlBefore = readPageUrl(page);
     if (isDraftMode) {
       await page.click(".submit-draft", { delay: 200 });
@@ -887,6 +889,7 @@ export default async function (page, data, window, event) {
       event,
       message: detail.length > 200 ? `${detail.slice(0, 200)}…` : detail,
       closeWindow: true,
+      extraPayload: e && e.noRetry ? { noRetry: true } : {},
     });
     console.error("❌ 发布失败", e);
   }

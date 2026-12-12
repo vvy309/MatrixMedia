@@ -38,6 +38,9 @@ node e2e/run.js -p dy,xhs --show
 # 非交互（AI/CI）：跳过后台人工核对
 node e2e/run.js --yes
 
+# 验证 B 站已有合集，填写账号分组与完整合集名（会生成真实草稿）
+node e2e/run.js -p blbl --phone demo --collection "测试合集" --yes
+
 # 对已安装的打包 App 复验（发版前）
 node e2e/run.js --app-mode installed
 
